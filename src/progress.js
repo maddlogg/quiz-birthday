@@ -2,9 +2,20 @@ import { questions } from './quiz.js'
 
 const key = 'birthday-quiz:progress:v1'
 
+export function migrateSessionProgress() {
+  try {
+    const previous = sessionStorage.getItem(key)
+    if (previous === null) return
+    if (localStorage.getItem(key) === null) localStorage.setItem(key, previous)
+    sessionStorage.removeItem(key)
+  } catch {
+    // Недоступность старого хранилища не должна мешать запуску квиза.
+  }
+}
+
 export function readProgress() {
   try {
-    const progress = JSON.parse(sessionStorage.getItem(key))
+    const progress = JSON.parse(localStorage.getItem(key))
     if (!progress) return null
     const { index, answers } = progress
     if (!Number.isInteger(index) || index < 0 || index >= questions.length) return null
@@ -23,8 +34,8 @@ export function readProgress() {
 
 export function saveProgress(progress) {
   try {
-    if (progress === null) sessionStorage.removeItem(key)
-    else sessionStorage.setItem(key, JSON.stringify(progress))
+    if (progress === null) localStorage.removeItem(key)
+    else localStorage.setItem(key, JSON.stringify(progress))
     return true
   } catch {
     return false

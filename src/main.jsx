@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createTheme, ThemeProvider } from '@mui/material/styles'
 import App from './App'
+import { migrateSessionProgress } from './progress'
 import './styles.css'
 
 const theme = createTheme({
@@ -18,6 +19,8 @@ const theme = createTheme({
     MuiButton: { defaultProps: { disableElevation: true } },
   },
 })
+
+migrateSessionProgress()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

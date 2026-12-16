@@ -1,11 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { questions } from '../src/quiz.js'
-import { readProgress, saveProgress } from '../src/progress.js'
+import { migrateSessionProgress, readProgress, saveProgress } from '../src/progress.js'
 
-function mockStorage(t) {
+function mockStorage(t, name = 'localStorage') {
   const data = new Map()
-  Object.defineProperty(globalThis, 'sessionStorage', {
+  Object.defineProperty(globalThis, name, {
     configurable: true,
     value: {
       getItem: key => data.get(key) ?? null,
@@ -13,8 +13,28 @@ function mockStorage(t) {
       removeItem: key => data.delete(key),
     },
   })
-  t.after(() => { delete globalThis.sessionStorage })
+  t.after(() => { delete globalThis[name] })
 }
+
+test('Прежняя попытка переносится один раз и не заменяет новую', t => {
+  mockStorage(t)
+  mockStorage(t, 'sessionStorage')
+  const key = 'birthday-quiz:progress:v1'
+  const previous = { index: 1, answers: questions.map(q => q.answer) }
+  sessionStorage.setItem(key, JSON.stringify(previous))
+  migrateSessionProgress()
+  assert.deepEqual(readProgress(), previous)
+  assert.equal(sessionStorage.getItem(key), null)
+
+  const current = { ...previous, index: 2 }
+  saveProgress(current)
+  sessionStorage.setItem(key, JSON.stringify(previous))
+  migrateSessionProgress()
+  assert.deepEqual(readProgress(), current)
+  saveProgress(null)
+  migrateSessionProgress()
+  assert.equal(readProgress(), null)
+})
 
 test('Прогресс сохраняет незаконченный ввод и ответы на следующих вопросах', t => {
   mockStorage(t)
