@@ -1,0 +1,259 @@
+@import '@fontsource/playfair-display/500.css';
+@import '@fontsource/playfair-display/500-italic.css';
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/700.css';
+
+:root {
+  font-family: Manrope, sans-serif;
+  font-weight: 500;
+  color: #541d32;
+  background: #fff3f5;
+  --rose: #c53860;
+  --display: 500 1rem/1.16 'Playfair Display', Georgia, serif;
+}
+
+* { box-sizing: border-box }
+body, h1, h3, p { margin: 0 }
+body { min-width: 300px }
+h1 { font: var(--display); text-wrap: balance }
+em { color: var(--rose) }
+
+main {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 48px 16px;
+  background: radial-gradient(ellipse at 50% 48%, #fffdf9 12%, #fff6f5 53%, #ffe1e8 100%);
+}
+
+.decor {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.decor > * { position: absolute }
+.decor .mobile { display: none }
+.balloons {
+  top: 3%;
+  left: -6%;
+  width: min(31vw, 56vh, 570px);
+  transform: rotate(-12deg);
+  animation: float 7s ease-in-out infinite;
+}
+.cake {
+  width: min(32vw, 56vh, 600px);
+  right: -6%;
+  bottom: -7%;
+  transform: rotate(9deg);
+  filter: drop-shadow(0 14px 18px #9f354223);
+}
+.ribbon { width: min(39vw, 65vh, 720px) }
+.top { right: -7%; top: -4%; transform: rotate(-22deg) }
+.bottom { left: -7%; bottom: -5%; transform: rotate(-18deg) scale(-1) }
+.glint { color: #d45877; animation: shimmer 3.6s ease-in-out infinite }
+.confetti { color: #f08ca3; width: clamp(14px, 1.65vw, 29px); height: auto }
+
+.home, .panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.home { padding-bottom: 12px }
+.bow { width: clamp(105px, 10.3vw, 171px); height: auto; filter: drop-shadow(0 5px 5px #9a2c4420) }
+.home h1 {
+  margin-top: clamp(13px, 2vh, 28px);
+  font-size: clamp(48px, min(5.55vw, 10vh), 104px);
+  letter-spacing: -.038em;
+  line-height: 1.12;
+}
+.home em { white-space: nowrap }
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #e3758f;
+  margin: clamp(25px, 4.4vh, 55px) 0;
+}
+.divider::before, .divider::after {
+  content: '';
+  width: 84px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #e795a8);
+}
+.divider::after { transform: scaleX(-1) }
+
+main .MuiButton-root { border-radius: 999px; line-height: 1.35; min-height: 46px; gap: 3px }
+main .primary {
+  background: linear-gradient(110deg, #d9426b, #bf315a);
+  padding: 16px 34px;
+  color: white;
+  font-size: 17px;
+  box-shadow: 0 7px 20px #b12c5230, inset 0 1px 1px #fff3;
+  transition: box-shadow .22s, transform .22s;
+}
+main .start { font-size: 19px; min-width: 264px; min-height: 64px; gap: 12px }
+.start .MuiButton-endIcon > svg { width: 24px; height: 24px }
+main .secondary { color: #76374a; padding-inline: 14px }
+main .history { margin-top: 16px; font-size: 16px; font-weight: 500 }
+.history svg { width: 21px }
+main .primary.Mui-disabled { background: #f4e3e7; color: #98747e; box-shadow: none }
+.MuiButtonBase-root.Mui-focusVisible { outline: 3px solid #921d46; outline-offset: 3px }
+
+@media (hover: hover) {
+  main .primary:hover { transform: translateY(-2px); box-shadow: 0 10px 24px #a8274c40 }
+  main .secondary:hover { background-color: #f5ccd545 }
+}
+
+.playing { padding-block: 84px 54px }
+.panel {
+  position: relative;
+  width: min(610px, 100%);
+  border: 1px solid white;
+  border-radius: 34px;
+  background: #fffdfc;
+  padding: 68px 48px 40px;
+  box-shadow: 0 15px 65px #96274612, 0 1px 8px #b8324810;
+}
+.panel .bow { position: absolute; width: 115px; top: -49px }
+.panel .MuiLinearProgress-root { width: 100%; height: 7px; border-radius: 10px; background: #f6e1e6 }
+.panel .MuiLinearProgress-bar { border-radius: 10px; background: #d85073 }
+.question { width: 100%; margin: 36px 0 30px }
+.label { color: #ac3859; font-size: 16px; font-weight: 700 }
+.question h1 { margin: 15px auto 34px; font-size: 34px; line-height: 1.23; letter-spacing: -.02em }
+.question .MuiOutlinedInput-root { background: white; font-size: 18px; padding-inline: 5px 20px }
+.question .MuiOutlinedInput-notchedOutline, .options .MuiButton-root { border-color: #e6b9c5 }
+.options, .navigation { display: flex; width: 100%; gap: 14px }
+.options .MuiButton-root {
+  flex: 1;
+  padding: 16px 8px;
+  border-radius: 16px;
+  background: white;
+  color: #67233a;
+  font-size: 18px;
+}
+.options .MuiButton-root:hover { border-color: var(--rose) }
+.options .MuiButton-root[aria-pressed=true] {
+  background: #fff0f3;
+  border-color: var(--rose);
+  box-shadow: inset 0 0 0 1px var(--rose);
+  color: #ab204b;
+}
+.navigation { justify-content: space-between; align-items: center }
+.navigation .secondary { padding-inline: 6px }
+.result h1 { margin: 16px 0; font-size: 54px }
+.result em { font-size: .73em; margin-left: .3em }
+.message { font-size: 19px; line-height: 1.55; text-wrap: balance; margin-bottom: 28px }
+.result .primary { margin-bottom: 14px }
+
+.details .MuiBackdrop-root { background-color: #3d102651; backdrop-filter: blur(5px) }
+.details .MuiDialog-paper { background: #fffaf9; border-radius: 26px; padding: 10px; margin: 16px; width: calc(100% - 32px) }
+.details .MuiDialogTitle-root { display: flex; align-items: center; gap: 8px; font: var(--display); font-size: 29px }
+.details .MuiIconButton-root { color: #783649 }
+.details .MuiIconButton-root:last-child { margin-left: auto }
+.details .record {
+  justify-content: flex-start;
+  width: 100%;
+  gap: 10px;
+  text-align: left;
+  padding: 16px 10px;
+  border-top: 1px solid #f4dce2;
+  border-radius: 0;
+}
+.record span { color: #692839; margin-right: auto; font-size: 15px; font-weight: 500 }
+.record b { white-space: nowrap }
+.empty { padding: 32px 0 42px; margin: auto; max-width: 295px; text-align: center; line-height: 1.6 }
+.empty svg { color: var(--rose); margin-bottom: 12px }
+.comparison { list-style: none; padding: 0; margin-bottom: 0 }
+.comparison li { display: flex; gap: 12px; padding: 16px 0; border-top: 1px solid #f4dce2 }
+.comparison svg { flex: none; margin-top: 2px }
+.comparison h3 { font-size: 17px; margin-bottom: 7px }
+.summary, .comparison p { font-size: 15px; line-height: 1.65; color: #755361; overflow-wrap: anywhere }
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(7px) }
+}
+@keyframes float {
+  50% { translate: 0 9px }
+}
+@keyframes shimmer {
+  0%, 100% { opacity: .48; scale: .8 }
+  50% { opacity: 1; scale: 1.08 }
+}
+.appear { animation: appear .28s ease-out }
+
+@media (max-aspect-ratio: 1/1) {
+  .balloons { width: 35vw; top: -3%; left: -6% }
+  .cake { width: 38vw; bottom: -3%; right: -7% }
+  .ribbon { width: 46vw }
+  .bottom { bottom: 1% }
+  .top { top: 1% }
+  .home h1 { font-size: 7.6vw }
+  .decor .glint, .decor .confetti { display: none }
+  .decor .mobile { display: block }
+}
+
+@media (max-width: 720px) {
+  main { padding-inline: 14px }
+  .home { padding-bottom: 0 }
+  .home h1 { font-size: 9.35vw; margin-top: 14px; line-height: 1.16 }
+  .home .bow { width: 23vw; max-width: 105px }
+  .balloons { width: min(43vw, 22svh); left: -7%; top: -2% }
+  .cake { width: min(45vw, 22svh); right: -7%; bottom: -2% }
+  .ribbon { width: min(58vw, 30svh) }
+  .top { top: 0; right: -14% }
+  .bottom { bottom: 0; left: -13% }
+  .divider { margin: 28px 0 }
+  .divider::before, .divider::after { width: 56px }
+  main .start { min-width: 224px; min-height: 56px; font-size: 17px }
+  main .history { margin-top: 10px; font-size: 15px }
+  .panel { padding: 52px 22px 26px; border-radius: 26px }
+  .panel .bow { width: 93px; top: -40px }
+  .question h1 { font-size: clamp(24px, 6.6vw, 32px); margin-block: 15px 26px }
+  .question { margin: 28px 0 25px }
+  .options, .navigation { gap: 8px }
+  .options .MuiButton-root { font-size: 16px }
+  .navigation .MuiButton-root { font-size: 15px; gap: 0 }
+  .navigation .primary { padding: 14px 18px }
+  .result h1 { font-size: 40px }
+  .message { font-size: 17px }
+  .details .MuiDialogTitle-root { font-size: 23px; padding: 10px 6px 16px 12px }
+  .details .MuiDialogContent-root { padding-inline: 12px }
+  .details .record { padding-inline: 0; font-size: 14px; gap: 4px }
+  .record span { font-size: 13px }
+}
+
+@media (max-width: 720px) and (max-aspect-ratio: 1/1) {
+  .home h1 { font-size: min(9.35vw, 6.5svh) }
+}
+
+@media (max-width: 720px) and (orientation: landscape) {
+  .home h1 { font-size: 5.8vw }
+}
+
+@media (max-height: 700px) and (orientation: portrait) {
+  .home .divider { margin-block: 20px }
+  .playing { padding-block: 48px 18px }
+  .playing .ribbon.top { right: -20% }
+}
+
+@media (max-height: 640px) and (orientation: landscape) {
+  .home .bow { width: 75px }
+  .home h1 { font-size: min(5.8vw, 9.5vh) }
+  .divider { margin: 18px 0 }
+  main.cover { padding-block: 20px }
+  .cover .balloons, .cover .cake { width: 29vw }
+  .decor .glint, .decor .confetti { display: none }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important }
+}
