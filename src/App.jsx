@@ -3,6 +3,7 @@ import { Button, InputAdornment, LinearProgress, TextField } from '@mui/material
 import { ArrowLeft, ArrowRight, Check, Heart, History, RotateCcw } from 'lucide-react'
 import { messageFor, questions, scoreAnswers } from './quiz'
 import { readAttempts, saveAttempts } from './history'
+import { readProgress, saveProgress } from './progress'
 import Decorations from './Decorations'
 import Details from './Details'
 import bow from './assets/bow.webp'
@@ -52,9 +53,8 @@ function Answer({ question, value, change }) {
   )
 }
 
-function Quiz({ finish, home }) {
-  const [index, setIndex] = useState(0)
-  const [answers, setAnswers] = useState(() => questions.map(() => ''))
+function Quiz({ progress, update, saved, finish, home }) {
+  const { index, answers } = progress
   const question = questions[index]
   const last = index === questions.length - 1
   const canAdvance = Boolean(answers[index].trim())
@@ -63,7 +63,13 @@ function Quiz({ finish, home }) {
     event.preventDefault()
     if (!canAdvance) return
     if (last) finish(answers.map(answer => answer.trim()))
-    else setIndex(index + 1)
+    else update({ index: index + 1, answers })
+  }
+
+  function changeAnswer(value) {
+    const updated = [...answers]
+    updated[index] = value
+    update({ index, answers: updated })
   }
 
   return (
@@ -76,17 +82,17 @@ function Quiz({ finish, home }) {
           <p className="label">{question.section}</p>
           <h1 id="prompt">{question.prompt}</h1>
         </div>
-        <Answer question={question} value={answers[index]}
-          change={value => setAnswers(answers.map((answer, i) => i === index ? value : answer))} />
+        <Answer question={question} value={answers[index]} change={changeAnswer} />
       </div>
       <div className="navigation">
         <Button className="secondary" startIcon={<ArrowLeft />}
-          onClick={() => index ? setIndex(index - 1) : home()}>
+          onClick={() => index ? update({ index: index - 1, answers }) : home()}>
           {index ? 'Назад' : 'На главную'}
         </Button>
         <Button className="primary" type="submit" variant="contained" disabled={!canAdvance}
           endIcon={<ArrowRight />}>{last ? 'Результат' : 'Далее'}</Button>
       </div>
+      {!saved && <p role="status">Браузер не смог сохранить прогресс. Не обновляйте страницу до завершения квиза.</p>}
     </form>
   )
 }
@@ -107,27 +113,44 @@ function Result({ score, saved, compare, start, home }) {
 }
 
 export default function App() {
-  const [screen, setScreen] = useState('home')
+  const [progress, setProgress] = useState(readProgress)
+  const [showResult, setShowResult] = useState(false)
   const [view, setView] = useState(null)
   const [attempts, setAttempts] = useState(readAttempts)
   const [saved, setSaved] = useState(true)
-  const start = () => setScreen('quiz')
-  const home = () => setScreen('home')
+
+  function updateProgress(next) {
+    setProgress(next)
+    setSaved(saveProgress(next))
+  }
+
+  function start() {
+    setShowResult(false)
+    updateProgress({ index: 0, answers: questions.map(() => '') })
+  }
+
+  function home() {
+    setShowResult(false)
+    updateProgress(null)
+  }
 
   function finish(answers) {
     const attempt = { time: Date.now(), score: scoreAnswers(answers), answers }
     const updated = [attempt, ...attempts]
+    updateProgress(null)
     setAttempts(updated)
     setSaved(saveAttempts(updated))
-    setScreen('result')
+    setShowResult(true)
   }
 
   return (
-    <main className={screen === 'home' ? 'cover' : 'playing'}>
+    <main className={progress || showResult ? 'playing' : 'cover'}>
       <Decorations />
-      {screen === 'home' && <Home start={start} history={() => setView({})} />}
-      {screen === 'quiz' && <Quiz finish={finish} home={home} />}
-      {screen === 'result' && (
+      {!progress && !showResult && <Home start={start} history={() => setView({})} />}
+      {progress && (
+        <Quiz progress={progress} update={updateProgress} saved={saved} finish={finish} home={home} />
+      )}
+      {showResult && (
         <Result score={attempts[0].score} saved={saved} home={home} start={start}
           compare={() => setView({ attempt: attempts[0] })} />
       )}
